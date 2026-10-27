@@ -13,32 +13,37 @@ public class ProductService {
     private List<Product> products = new ArrayList<>();
     private Long nextId = 1L;
 
-    // Activity 1
+    // Tutorial 4, Activity 3: seed one of each subclass into the SAME list
+    public ProductService() {
+        products.add(new DigitalProduct(
+                nextId++, "Clean Code (E-book)", 29.99,
+                "/downloads/clean-code.pdf", 4.2));
+
+        products.add(new PhysicalProduct(
+                nextId++, "27-inch Monitor", 249.99,
+                5.4, "61cm x 41cm x 18cm"));
+    }
+
     public List<Product> getAllProducts() {
         return products;
     }
 
-    // Activity 1
     public Product addProduct(Product product) {
-        product.setId(nextId++); // use the current value, then add one
+        product.setId(nextId++);
         products.add(product);
         return product;
     }
 
-    // Activity 3 - use .equals(), never == (Long caching trap)
     public Optional<Product> getProductById(Long id) {
         return products.stream()
                 .filter(p -> p.getId().equals(id))
                 .findFirst();
     }
 
-    // Activity 4 - removeIf avoids ConcurrentModificationException
     public void deleteProduct(Long id) {
         products.removeIf(p -> p.getId().equals(id));
     }
 
-    // Activity 5 - partial name match
-    // If .toList() won't resolve (Java < 16), use .collect(Collectors.toList())
     public List<Product> findByName(String name) {
         return products.stream()
                 .filter(p -> p.getName().contains(name))
